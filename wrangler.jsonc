@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oilpriceapi-widgets",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "OILPRICEAPI_UPSTREAM_URL": "https://api.oilpriceapi.com/v1/demo/prices",
+    "OILPRICEAPI_FALLBACK_URL": "https://api.oilpriceapi.com/v1/sample",
+    "VERIFY_URL": "https://www.oilpriceapi.com/verify",
+    "CACHE_TTL_SECONDS": "60"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  }
+}
