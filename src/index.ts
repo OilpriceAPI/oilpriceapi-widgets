@@ -279,7 +279,7 @@ export async function handleRequest(
         upstream_code: item.code,
         slug: spec.slug,
         label: spec.label,
-        name: item.name,
+        name: item.name && item.name !== item.code ? item.name : spec.label,
         price: item.price,
         formatted: formatBenchmarkPrice(item.price, spec),
         unit: spec.unit,

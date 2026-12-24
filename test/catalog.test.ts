@@ -22,6 +22,7 @@ describe("catalog alias resolution and formatting", () => {
       ["diesel_retail_usd", "US_DIESEL"],
       ["VLSFO", "VLSFO"],
       ["vlsfo", "VLSFO"],
+      ["VLSFO_SGSIN_USD", "VLSFO"],
       ["HEATING_OIL_USD", "HEATING_OIL_USD"],
       ["GASOLINE_USD", "GASOLINE_USD"],
     ];

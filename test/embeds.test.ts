@@ -5,7 +5,7 @@ import { renderTickerScript } from "../src/embed-ticker.ts";
 describe("Embeddable Shadow DOM widget scripts", () => {
   it("renders syntactically valid FSC calculator script with Shadow DOM and attribution", () => {
     const js = renderFscCalculatorScript({
-      apiBaseUrl: "https://oilpriceapi-widgets.example.workers.dev",
+      apiBaseUrl: "https://widgets.oilpriceapi.com",
       verifyUrl: "https://www.oilpriceapi.com/verify",
     });
 
@@ -22,7 +22,7 @@ describe("Embeddable Shadow DOM widget scripts", () => {
 
   it("renders syntactically valid ticker script with Shadow DOM and attribution", () => {
     const js = renderTickerScript({
-      apiBaseUrl: "https://oilpriceapi-widgets.example.workers.dev",
+      apiBaseUrl: "https://widgets.oilpriceapi.com",
       verifyUrl: "https://www.oilpriceapi.com/verify",
     });
 

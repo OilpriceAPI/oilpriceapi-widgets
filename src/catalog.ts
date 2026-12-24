@@ -86,13 +86,13 @@ export const BENCHMARKS: readonly BenchmarkSpec[] = [
   },
   {
     canonicalCode: "VLSFO",
-    upstreamCodes: ["VLSFO", "VLSFO_USD", "VLSFO_GLOBAL"],
+    upstreamCodes: ["VLSFO", "VLSFO_SGSIN_USD", "VLSFO_USD", "VLSFO_GLOBAL"],
     slug: "vlsfo",
     label: "VLSFO Bunker",
     unit: "/mt",
     currencySymbol: "$",
     decimals: 2,
-    aliases: ["vlsfo", "vlsfo_usd", "vlsfo_global", "bunker"],
+    aliases: ["vlsfo", "vlsfo_sgsin_usd", "vlsfo_usd", "vlsfo_global", "bunker"],
     featured: true,
   },
   {

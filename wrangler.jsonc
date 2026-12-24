@@ -4,7 +4,13 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-24",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "widgets.oilpriceapi.com",
+      "custom_domain": true
+    }
+  ],
   "vars": {
     "OILPRICEAPI_UPSTREAM_URL": "https://api.oilpriceapi.com/v1/demo/prices",
     "OILPRICEAPI_FALLBACK_URL": "https://api.oilpriceapi.com/v1/sample",

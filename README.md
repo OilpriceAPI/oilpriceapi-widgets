@@ -2,7 +2,7 @@
 
 Zero-dependency Cloudflare Worker serving **Live Verified SVG Energy Price Badges** and **Drop-In Shadow DOM Freight Fuel Surcharge (FSC) Calculator & Ticker Widgets**, powered by [OilPriceAPI](https://www.oilpriceapi.com/verify?utm_source=github-widgets).
 
-- **Sub-20ms Global Edge Delivery:** Upstream benchmark data from `https://api.oilpriceapi.com/v1/demo/prices` is cached for 60 seconds via the Cloudflare Cache API (with 24-hour stale resilience so widgets never break).
+- **Sub-20ms Global Edge Delivery:** Served at [`https://widgets.oilpriceapi.com`](https://widgets.oilpriceapi.com) with 60-second Cloudflare Edge caching (and 24-hour stale resilience so widgets never break).
 - **Zero External Dependencies:** Pure inline SVGs and encapsulated Shadow DOM Web Components (zero CSS leakage into WordPress, Webflow, Shopify, Ghost, or static sites).
 - **No API Key Required:** Embed freely with clean attribution (`Data verified by OilPriceAPI`).
 
@@ -15,10 +15,11 @@ Endpoint: `GET /badge/:code.svg`
 ### Markdown (GitHub READMEs, Docs, Wikis)
 
 ```markdown
-[![WTI Crude](https://oilpriceapi-widgets.workers.dev/badge/wti.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
-[![Brent Crude](https://oilpriceapi-widgets.workers.dev/badge/brent.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
-[![US Retail Diesel](https://oilpriceapi-widgets.workers.dev/badge/diesel.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
-[![Henry Hub Gas](https://oilpriceapi-widgets.workers.dev/badge/natgas.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
+[![WTI Crude](https://widgets.oilpriceapi.com/badge/wti.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
+[![Brent Crude](https://widgets.oilpriceapi.com/badge/brent.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
+[![US Retail Diesel](https://widgets.oilpriceapi.com/badge/diesel.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
+[![Henry Hub Gas](https://widgets.oilpriceapi.com/badge/natgas.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
+[![VLSFO Bunker](https://widgets.oilpriceapi.com/badge/vlsfo.svg)](https://www.oilpriceapi.com/verify?utm_source=embed-badge)
 ```
 
 ### Query Parameters
@@ -51,13 +52,13 @@ Works anywhere HTML runs—drop two lines (or a single `<script data-auto-mount>
 
 ```html
 <oilpriceapi-fsc-calculator base-fuel="1.25" mpg="6.0" linehaul-rate="2.50" miles="500"></oilpriceapi-fsc-calculator>
-<script src="https://oilpriceapi-widgets.workers.dev/embed/fsc-calculator.js" async></script>
+<script src="https://widgets.oilpriceapi.com/embed/fsc-calculator.js" async></script>
 ```
 
 Single-tag auto-mount:
 
 ```html
-<script src="https://oilpriceapi-widgets.workers.dev/embed/fsc-calculator.js" data-auto-mount data-theme="light" async></script>
+<script src="https://widgets.oilpriceapi.com/embed/fsc-calculator.js" data-auto-mount data-theme="light" async></script>
 ```
 
 Features:
@@ -72,7 +73,7 @@ Features:
 
 ```html
 <oilpriceapi-ticker codes="wti,brent,diesel,natgas,heating_oil,gasoline"></oilpriceapi-ticker>
-<script src="https://oilpriceapi-widgets.workers.dev/embed/ticker.js" async></script>
+<script src="https://widgets.oilpriceapi.com/embed/ticker.js" async></script>
 ```
 
 ---

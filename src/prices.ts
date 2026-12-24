@@ -52,9 +52,8 @@ const STALE_TTL_SECONDS = 86_400; // 24 hours resilience window
 
 /**
  * Isolate-level cache of public benchmark snapshots (keyed only by upstream URL,
- * never user/request state). Guarantees sub-ms edge hits on *.workers.dev where
- * caches.default is a no-op, while caches.default provides PoP-wide caching on
- * custom domains.
+ * never user/request state). Guarantees sub-ms edge hits alongside PoP-wide
+ * caches.default caching on custom domains.
  */
 const ISOLATE_PRICE_CACHE = new Map<string, MemoryCacheEntry>();
 
@@ -92,9 +91,31 @@ export function parseUpstreamPayload(payload: unknown): Record<string, UpstreamP
     const price = typeof item.price === "number" ? item.price : Number(item.price);
     if (!code || !Number.isFinite(price)) continue;
 
+    const benchmarkObj = isRecord(item.benchmark) ? item.benchmark : null;
+    const benchmarkName =
+      benchmarkObj && typeof benchmarkObj.name === "string" && benchmarkObj.name.trim()
+        ? benchmarkObj.name.trim()
+        : null;
+
+    const changesObj = isRecord(item.changes) ? item.changes : null;
+    const change24hObj = changesObj && isRecord(changesObj["24h"]) ? changesObj["24h"] : null;
+    const nestedChange24h =
+      change24hObj &&
+      typeof change24hObj.percent === "number" &&
+      Number.isFinite(change24hObj.percent)
+        ? change24hObj.percent
+        : null;
+    const change24h =
+      typeof item.change_24h === "number" && Number.isFinite(item.change_24h)
+        ? item.change_24h
+        : nestedChange24h;
+
     indexed[code] = {
       code,
-      name: typeof item.name === "string" && item.name.trim() ? item.name.trim() : code,
+      name:
+        typeof item.name === "string" && item.name.trim()
+          ? item.name.trim()
+          : benchmarkName ?? code,
       price,
       currency:
         typeof item.currency === "string" && item.currency.trim()
@@ -107,10 +128,7 @@ export function parseUpstreamPayload(payload: unknown): Record<string, UpstreamP
             ? item.created_at.trim()
             : new Date().toISOString(),
       observed_at: typeof item.observed_at === "string" ? item.observed_at : undefined,
-      change_24h:
-        typeof item.change_24h === "number" && Number.isFinite(item.change_24h)
-          ? item.change_24h
-          : null,
+      change_24h: change24h,
       source: typeof item.source === "string" ? item.source : "OilPriceAPI",
       stale: Boolean(item.stale),
     };
@@ -229,7 +247,7 @@ export async function fetchPriceSnapshot(options: FetchPricesOptions): Promise<P
   const nowMs = options.nowMs ?? Date.now();
   const memKey = options.upstreamUrl;
 
-  // 1. Check isolate memory cache (works on both *.workers.dev and custom domains)
+  // 1. Check isolate memory cache (fast path before Edge Cache API)
   const memEntry = memCache?.get(memKey);
   if (memEntry && nowMs < memEntry.expiresAtMs && Object.keys(memEntry.prices).length > 0) {
     return {

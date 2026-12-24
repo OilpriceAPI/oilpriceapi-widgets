@@ -391,30 +391,57 @@ describe("Cloudflare Worker HTTP routes, caching & resilience", () => {
       return new Response(
         JSON.stringify({
           status: "success",
-          data: [
-            {
-              code: "VLSFO",
-              name: "VLSFO Global Bunker",
-              price: 612.5,
-              currency: "USD",
-              updated_at: "2026-12-24T02:46:00Z",
-            },
-          ],
+          data: {
+            prices: [
+              {
+                code: "VLSFO_SGSIN_USD",
+                price: 779.0,
+                currency: "USD",
+                updated_at: "2026-12-24T02:09:08Z",
+                changes: {
+                  "24h": {
+                    amount: 8.0,
+                    percent: 1.04,
+                  },
+                },
+              },
+              {
+                code: "DIESEL_RETAIL_USD",
+                price: 4.786,
+                currency: "USD",
+                updated_at: "2026-12-22T15:23:14Z",
+              },
+            ],
+          },
         }),
         { status: 200 }
       );
     });
     const { ctx } = createCtx();
+    const memoryCache = new Map();
     const res = await handleRequest(
-      new Request("https://widgets.test/badge/vlsfo.svg"),
+      new Request("https://widgets.oilpriceapi.com/badge/vlsfo.svg?change=1"),
       { OILPRICEAPI_KEY: "opa_test_key" },
       ctx,
-      { cache: null, memoryCache: new Map(), fetcher }
+      { cache: null, memoryCache, fetcher }
     );
     expect(res.status).toBe(200);
     const svg = await res.text();
     expect(svg).toContain("VLSFO Bunker");
-    expect(svg).toContain("$612.50/mt");
+    expect(svg).toContain("$779.00/mt");
+    expect(svg).toContain("+1.0%");
     expect(svg).toContain("· Verified");
+
+    const dieselRes = await handleRequest(
+      new Request("https://widgets.oilpriceapi.com/badge/diesel.svg"),
+      { OILPRICEAPI_KEY: "opa_test_key" },
+      ctx,
+      { cache: null, memoryCache, fetcher }
+    );
+    expect(dieselRes.status).toBe(200);
+    const dieselSvg = await dieselRes.text();
+    expect(dieselSvg).toContain("US Retail Diesel");
+    expect(dieselSvg).toContain("$4.786/gal");
+    expect(dieselSvg).toContain("· Verified");
   });
 });
